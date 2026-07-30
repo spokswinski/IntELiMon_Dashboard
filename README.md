@@ -16,7 +16,7 @@ renv::install()     # installs the packages declared in dependencies.R
 renv::snapshot()    # writes a complete renv.lock for your environment
 
 # 2. Launch
-shiny::runApp()     # or open app.R in RStudio and click "Run App"
+rhino::runApp()     # or open app.R in RStudio and click "Run App"
 ```
 
 The shipped `renv.lock` only pins R + renv itself (a bootstrap seed).
