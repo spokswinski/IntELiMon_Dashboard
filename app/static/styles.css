@@ -1,0 +1,122 @@
+/* app/static/styles.css
+   Injected into the page from app/main.R via the page_navbar `header` slot.
+   bslib page_navbar() builds a complete HTML page; Rhino's separate stylesheet
+   link does not reliably merge into it, so these styles are attached through
+   the header rather than app/styles/main.scss. Edit styles here. */
+
+/* Center leaflet labels inside the circles, with a white halo for contrast */
+.plot-label {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: black;
+  font-weight: 100;
+  font-size: 8px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+  text-shadow:
+    0px  1px 1px rgba(255,255,255,1),
+    0px -1px 1px rgba(255,255,255,1),
+    1px  0px 1px rgba(255,255,255,1),
+   -1px  0px 1px rgba(255,255,255,1),
+    1px  1px 1px rgba(255,255,255,1),
+   -1px -1px 1px rgba(255,255,255,1),
+    1px -1px 1px rgba(255,255,255,1),
+   -1px  1px 1px rgba(255,255,255,1);
+}
+
+/* Shared style for all overlaid map buttons */
+.map-btn-container {
+  position: absolute;
+  left: 10px;
+  z-index: 1000;
+}
+.map-btn-container .btn,
+.map-btn-container .btn-default {
+  background-color: white;
+  border: 2px solid rgba(0,0,0,0.3);
+  border-radius: 4px;
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+  cursor: pointer;
+  width: 100%;
+}
+.map-btn-container .btn:hover,
+.map-btn-container .btn-default:hover {
+  background-color: #f4f4f4;
+  border-color: rgba(0,0,0,0.5);
+}
+
+/* Plot selection counter in the sidebar */
+.plot-counter {
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  padding: 6px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  background-color: rgba(0,0,0,0.03);
+}
+
+/* Scan info box between the points2pano arrows */
+.pano-info {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  background-color: rgba(0,0,0,0.03);
+}
+
+/* Compact numeric inputs in the fuel export cards */
+.compact-num, .compact-num .form-group,
+.compact-num .shiny-input-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+.compact-num input.form-control {
+  height: 22px;
+  min-height: 22px;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Crowd the fuel-card rows: kill card padding and stack tightly */
+.fuel-card .card-body {
+  padding: 6px 12px;
+  display: block;          /* don't stretch rows to fill height */
+  overflow: visible;
+}
+.fuel-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 3px 0;
+  line-height: 1;
+}
+.fuel-row .fuel-label { flex: 1; font-size: 12px; }
+
+/* Time-lag fuel card: squashed tighter than the other fuel cards. */
+.timelag-card .fuel-row {
+  margin: 0 0 1px 0;
+}
+.timelag-card .compact-num input.form-control {
+  height: 18px;
+  min-height: 18px;
+  line-height: 16px;
+  font-size: 11px;
+}
+.timelag-card hr {
+  margin: 2px 0 !important;
+  opacity: 0.5;
+}
